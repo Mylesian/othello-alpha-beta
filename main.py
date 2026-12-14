@@ -152,7 +152,6 @@ class App:
             
             if len(self.game.get_valid_moves()) == 0: self.game.current_player *= -1
             
-            pygame.time.wait(500)
             asyncio.wait(0)
 
 app = App(minimax.Model(), minimax.Model())
