@@ -20,7 +20,7 @@ class Model:
     def __init__(self):
         self.depth = MAX_DEPTH
     
-    def minimax(self, game, depth, maximize, alpha=-math.inf, beta=math.inf):
+    async def minimax(self, game, depth, maximize, alpha=-math.inf, beta=math.inf):
         if depth == 0 or game.is_terminal():
             return self.evaluate(game), None
         
