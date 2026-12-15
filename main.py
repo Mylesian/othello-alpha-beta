@@ -152,7 +152,7 @@ class App:
             
             if len(self.game.get_valid_moves()) == 0: self.game.current_player *= -1
             
-            asyncio.wait(0)
+            await asyncio.sleep(0)
 
 app = App(minimax.Model(), minimax.Model())
 
