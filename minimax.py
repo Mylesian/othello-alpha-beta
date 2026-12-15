@@ -1,5 +1,4 @@
 import math
-import asyncio
 
 WEIGHT_MATRIX = [
     [ 100, -20,  10,   5,   5,  10, -20,  100],
@@ -20,7 +19,7 @@ class Model:
     def __init__(self):
         self.depth = MAX_DEPTH
     
-    async def minimax(self, game, depth, maximize, alpha=-math.inf, beta=math.inf):
+    def minimax(self, game, depth, maximize, alpha=-math.inf, beta=math.inf):
         if depth == 0 or game.is_terminal():
             return self.evaluate(game), None
         
@@ -44,7 +43,7 @@ class Model:
                     max_move = move
                 if alpha >= beta:
                     break
-            asyncio.wait(0)
+            
             return alpha, max_move
         else:
             min_move = None
@@ -62,7 +61,6 @@ class Model:
                     min_move = move
                 if beta <= alpha:
                     break
-            asyncio.wait(0)
             return beta, min_move
         
     def evaluate(self, game):
